@@ -3392,5 +3392,47 @@
       "returncode": 0,
       "stderr": ""
     }
+  },
+  {
+    "input": {
+      "arguments": [
+          "--json",
+          "http:///foo"
+      ]
+    },
+    "expected": {
+      "stdout": [
+       {
+           "url": "http://foo/",
+           "parts": {
+               "scheme": "http",
+               "host": "foo",
+               "path": "/"
+           }
+       }
+      ],
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+          "--json",
+          "at:///foo"
+      ]
+    },
+    "expected": {
+      "stdout": [
+       {
+           "url": "at:///foo/",
+           "parts": {
+               "scheme": "at",
+               "host": "",
+               "path": "/foo"
+           }
+       }
+      ],
+      "returncode": 0
+    }
   }
 ]
