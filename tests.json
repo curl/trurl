@@ -3402,14 +3402,14 @@
     },
     "expected": {
       "stdout": [
-          {
-              "url": "http://foo/",
-              "parts": {
-                  "scheme": "http",
-                  "host": "foo",
-                  "path": "/"
-              }
-          }
+       {
+           "url": "http://foo/",
+           "parts": {
+               "scheme": "http",
+               "host": "foo",
+               "path": "/"
+           }
+       }
       ],
       "returncode": 0
     }
@@ -3423,14 +3423,14 @@
     },
     "expected": {
       "stdout": [
-          {
-              "url": "at:///foo",
-              "parts": {
-                  "scheme": "at",
-                  "host": "",
-                  "path": "/foo"
-              }
-          }
+       {
+           "url": "at:///foo/",
+           "parts": {
+               "scheme": "at",
+               "host": "",
+               "path": "/foo"
+           }
+       }
       ],
       "returncode": 0
     }
