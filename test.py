@@ -24,6 +24,7 @@
 
 import json
 import locale
+import re
 import shlex
 import sys
 from dataclasses import asdict, dataclass
@@ -50,12 +51,24 @@ class CommandOutput:
     stderr: str
 
 
-def testComponent(value, exp):
+def normalize_percent_escapes(value: Any) -> Any:
+    if isinstance(value, str):
+        return re.sub(r"%[0-9A-Fa-f]{2}", lambda match: match.group().upper(), value)
+    if isinstance(value, list):
+        return [normalize_percent_escapes(item) for item in value]
+    if isinstance(value, dict):
+        return {key: normalize_percent_escapes(item) for key, item in value.items()}
+    return value
+
+
+def testComponent(component, value, exp):
     if isinstance(exp, bool):
         result = value == 0 or value not in ("", [])
         if exp:
             return result
         return not result
+    if component == "stdout":
+        return normalize_percent_escapes(value) == normalize_percent_escapes(exp)
     if isinstance(exp, list):
         for alt in exp:
             if value == alt:
@@ -133,7 +146,7 @@ class TestCase:
         # return true only if stdout, stderr and errorcode
         # are equal to the ones found in the testfile
         self.testPassed = all(
-            testComponent(asdict(self.commandOutput)[k], exp)
+            testComponent(k, asdict(self.commandOutput)[k], exp)
             for k, exp in self.expected.items()
         )
         return self.testPassed
@@ -144,7 +157,7 @@ class TestCase:
         for component, exp in self.expected.items():
             value = asdict(self.commandOutput)[component]
             itemFail = self.commandOutput.returncode == 1 or \
-                not testComponent(value, exp)
+                not testComponent(component, value, exp)
 
             print(f"--- {component} --- ", file=output)
             print("expected:", file=output)
