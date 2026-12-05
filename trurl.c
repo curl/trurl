@@ -67,28 +67,31 @@ typedef enum {
 #define strdup _strdup
 #endif
 
+#if CURL_AT_LEAST_VERSION(7,30,0)
+#define SUPPORTS_IMAP_OPTIONS
+#endif
+#if !CURL_AT_LEAST_VERSION(7,67,0)
+#define CURLU_NO_AUTHORITY 0
+#endif
 #if CURL_AT_LEAST_VERSION(7,77,0)
 #define SUPPORTS_NORM_IPV4
-#endif
-#if CURL_AT_LEAST_VERSION(7,81,0)
-#define SUPPORTS_ZONEID
-#endif
-#if CURL_AT_LEAST_VERSION(7,80,0)
-#define SUPPORTS_URL_STRERROR
 #endif
 #if CURL_AT_LEAST_VERSION(7,78,0)
 #define SUPPORTS_ALLOW_SPACE
 #else
 #define CURLU_ALLOW_SPACE 0
 #endif
+#if CURL_AT_LEAST_VERSION(7,80,0)
+#define SUPPORTS_URL_STRERROR
+#endif
+#if CURL_AT_LEAST_VERSION(7,81,0)
+#define SUPPORTS_ZONEID
+#endif
 #if CURL_AT_LEAST_VERSION(7,88,0) && !defined(_WIN32)
 #define SUPPORTS_PUNYCODE
 #endif
 #if CURL_AT_LEAST_VERSION(8,3,0)
 #define SUPPORTS_PUNY2IDN
-#endif
-#if CURL_AT_LEAST_VERSION(7,30,0)
-#define SUPPORTS_IMAP_OPTIONS
 #endif
 #if CURL_AT_LEAST_VERSION(8,9,0)
 #define SUPPORTS_NO_GUESS_SCHEME
@@ -1701,6 +1704,9 @@ static bool replace(struct option *o)
 static CURLUcode seturl(struct option *o, CURLU *uh, const char *url)
 {
   return curl_url_set(uh, CURLUPART_URL, url,
+                      ((!curl_strnequal("http:", url, 5) &&
+                        !curl_strnequal("https:", url, 6)) ?
+                       CURLU_NO_AUTHORITY : 0) |
                       (o->no_guess_scheme ? 0 : CURLU_GUESS_SCHEME) |
                       (o->curl ? 0 : CURLU_NON_SUPPORT_SCHEME) |
                       (o->accept_space ? CURLU_ALLOW_SPACE : 0) |
