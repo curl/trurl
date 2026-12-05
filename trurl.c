@@ -1689,7 +1689,7 @@ static CURLUcode seturl(struct option *o, CURLU *uh, const char *url)
   return curl_url_set(uh, CURLUPART_URL, url,
                       ((!curl_strnequal("http:", url, 5) &&
                         !curl_strnequal("https:", url, 6)) ?
-                       CURLU_NO_AUTHORITY : 0 ) |
+                       CURLU_NO_AUTHORITY : 0) |
                       (o->no_guess_scheme ? 0 : CURLU_GUESS_SCHEME) |
                       (o->curl ? 0 : CURLU_NON_SUPPORT_SCHEME) |
                       (o->accept_space ? CURLU_ALLOW_SPACE : 0) |
