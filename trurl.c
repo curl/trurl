@@ -835,7 +835,6 @@ static void showurl(FILE *stream, struct option *o, int modifiers, CURLU *uh)
   char *url;
   CURLUcode rc = geturlpart(o, modifiers, uh, CURLUPART_URL, &url);
   if(rc) {
-    trurl_cleanup_options(o);
     verify(o, ERROR_BADURL, "invalid url [%s]", curl_url_strerror(rc));
     return;
   }
@@ -1158,7 +1157,6 @@ static void json(struct option *o, CURLU *uh)
   CURLUcode rc = geturlpart(o, 0, uh, CURLUPART_URL, &url);
   bool params_errors;
   if(rc) {
-    trurl_cleanup_options(o);
     verify(o, ERROR_BADURL, "invalid url [%s]", curl_url_strerror(rc));
     return;
   }
