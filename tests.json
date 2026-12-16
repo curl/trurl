@@ -4546,6 +4546,9 @@
         "#sec"
       ]
     },
+    "required": [
+      "redir-frag"
+    ],
     "expected": {
       "stdout": "https://curl.se/a/b/c.html#sec\n",
       "stderr": "",
