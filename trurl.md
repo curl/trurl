@@ -57,7 +57,8 @@ options; any argument after the end of options is interpreted as a URL
 argument even if it starts with a dash.
 
 Long options can be provided either as `--flag argument` or as
-`--flag=argument`.
+`--flag=argument`. Short options that take an argument can be provided either
+as `-s argument` or attached directly as `-sargument`.
 
 ## -a, --append [component]=[data]
 
@@ -65,12 +66,13 @@ Append data to a component. This can only append data to the path and the
 query components.
 
 For path, this URL encodes and appends the new segment to the path, separated
-with a slash.
+with a slash (unless the existing path already ends with a slash).
 
 For query, this URL encodes and appends the new segment to the query,
-separated with an ampersand (&). If the appended segment contains an equal
-sign (`=`) that one is kept verbatim and both sides of the first occurrence
-are URL encoded separately.
+separated with an ampersand (`&`), or the character configured with
+*--query-separator*. If the appended segment contains an equal sign (`=`) that
+one is kept verbatim and both sides of the first occurrence are URL encoded
+separately.
 
 ## --accept-space
 
@@ -84,7 +86,10 @@ provides a best-effort to convert the provided string into a valid URL.
 
 Converts a punycode ASCII hostname to its original International Domain Name
 in Unicode. If the hostname is not using punycode then the original hostname
-is used.
+is used. If converting an invalid punycode hostname fails, trurl prints a
+warning (unless *--quiet* is used) and outputs the original hostname as-is.
+
+This option is mutually exclusive with *--punycode*.
 
 ## --curl
 
@@ -98,9 +103,7 @@ scheme, and without an explicit port number.
 Note that trurl only knows default port numbers for URL schemes that are
 supported by libcurl.
 
-Since, by default, trurl removes default port numbers from URLs with a known
-scheme, this option is pretty much ignored unless one of *--get*, *--json*,
-and *--keep-port* is not also specified.
+This affects normal URL output as well as *--get* and *--json*.
 
 ## -f, --url-file [filename]
 
@@ -113,15 +116,21 @@ and tab characters, and skips all empty (after trimming) lines.
 
 The maximum line length supported in a file like this is 4094 bytes. Lines
 that exceed that length are skipped, and a warning is printed to stderr when
-they are encountered.
+they are encountered (unless *--quiet* is used).
+
+Only one *--url-file* option is supported. When *--url-file* is used, URL
+arguments given on the command line are ignored.
 
 ## -g, --get [format]
 
-Output text and URL data according to the provided format string. Components
-from the URL can be output when specified as **{component}** or
-**[component]**, with the name of the part show within curly braces or
-brackets. You can not mix braces and brackets for this purpose in the same
-command line.
+Output text and URL data according to the provided format string. Only one
+*--get* option is supported, and it is mutually exclusive with *--json*.
+
+Components from the URL can be output when specified as **{component}** or
+**[component]**, with the name of the part shown within curly braces or
+brackets. You cannot mix braces and brackets for this purpose in the same
+command line. An unclosed `{` or `[` with no matching closing delimiter is
+output as-is.
 
 The following component names are available (case sensitive): url, scheme,
 user, password, options, host, port, path, query, fragment and zoneid.
@@ -135,7 +144,8 @@ URL decoding a component may cause problems to display it. Such problems make
 a warning get displayed unless **--quiet** is used.
 
 trurl supports a range of different qualifiers, or prefixes, to the component
-that changes how it handles it:
+that change how it handles it. Multiple compatible qualifiers can be combined,
+for example `{default:puny:url}` or `{must:url:query}`:
 
 If **url:** is specified, like `{url:path}`, the component gets output URL
 encoded. As a shortcut, `url:` also works written as a single colon:
@@ -146,8 +156,10 @@ turned into errors. In this stricter mode, a URL decode problem makes trurl
 stop what it is doing and return with exit code 10.
 
 If **must:** is specified, like `{must:query}`, it makes trurl return an error
-if the requested component does not exist in the URL. By default a missing
-component will just be shown blank.
+with exit code 10 if the requested component does not exist in the URL. By
+default a missing component will just be shown blank. When built with a
+libcurl that supports `get-empty`, an explicitly present empty query (`?`) or
+fragment (`#`) satisfies `must:`.
 
 If **default:** is specified, like `{default:url}` or `{default:port}`, and
 the port is not explicitly specified in the URL, the scheme's default port is
@@ -163,8 +175,9 @@ as a correctly encoded punycode version. This option is mutually exclusive
 with **puny:**.
 
 If *--default-port* is specified, all formats are expanded as if they used
-*default:*; and if *--punycode* is used, all formats are expanded as if they
-used *puny:*. Also note that `{url}` is affected by the *--keep-port* option.
+*default:*; if *--punycode* is used, as if they used *puny:*; if *--as-idn*
+is used, as if they used *idn:*; and if *--urlencode* is used, as if they used
+*url:*. Also note that `{url}` is affected by the *--keep-port* option.
 
 Hosts provided as IPv6 numerical addresses are provided within square
 brackets. Like `[fe80::20c:29ff:fe9c:409b]`.
@@ -174,12 +187,23 @@ four dot-separated decimal numbers when output.
 
 You can access specific keys in the query string using the format
 **{query:key}**. Then the value of the first matching key is output using a
-case sensitive match. When extracting a URL decoded query key that contains
-`%00`, such octet is replaced with a single period `.` in the output.
+case sensitive match. Only query pairs that contain an equal sign (`=`) are
+matched. When extracting a URL decoded query key that contains `%00`, such
+octet is replaced with a single period `.` in the output.
 
-You can access specific keys in the query string and out all values using the
-format **{query-all:key}**. This looks for *key* case sensitively and outputs
-all values for that key space-separated.
+You can access specific keys in the query string and output all values using
+the format **{query-all:key}**. This looks for *key* case sensitively and
+outputs all values for that key space-separated, applying the same `%00` to
+`.` replacement when URL decoded.
+
+Both **{query:key}** and **{query-all:key}** respect *--query-separator* and
+support the **url:** / **:** qualifier (such as `{:query:key}` or
+`{url:query-all:key}`) as well as *--urlencode* to output the URL encoded
+value(s).
+
+To output a literal opening delimiter without starting a variable, you can
+either double it (`{{` or `[[`, depending on which delimiter style the format
+string uses) or escape it with a backslash.
 
 The *format* string supports the following backslash sequences:
 
@@ -205,10 +229,13 @@ Show the help output.
 
 Set the component to multiple values and output the result once for each
 iteration. Several combined iterations are allowed to generate combinations,
-but only one *--iterate* option per component. The listed items to iterate
-over should be separated by single spaces. As with *--set*, use `:=` for
-items that are already URL encoded. trurl applies each *--append* option
-once to every generated URL.
+but only one *--iterate* option per component, and a component cannot be used
+with both *--iterate* and *--set*. The listed items to iterate over should be
+separated by single spaces; an empty item (such as a trailing space) clears
+the component for that iteration. As with *--set*, use `:=` for items that are
+already URL encoded. trurl applies each *--append* option once to every
+generated URL. *--iterate* can also be combined with *--set* without a base
+URL to construct URLs from scratch.
 
 Example:
 
@@ -225,6 +252,11 @@ URL that have data get populated in the parts object using their component
 names. See below for details on the format.
 
 The URL components are provided URL decoded. Change that with **--urlencode**.
+
+This option is mutually exclusive with *--get*. If no valid URLs are output,
+trurl outputs an empty JSON array (`[]`). If *--verify* triggers an error
+after some URLs have already been output, the JSON array is still properly
+terminated before exiting.
 
 ## --keep-port
 
@@ -253,6 +285,8 @@ Uses the punycode version of the hostname, which is how International Domain
 Names are converted into plain ASCII. If the hostname is not using IDN, the
 regular ASCII name is used.
 
+This option is mutually exclusive with *--as-idn*.
+
 Example:
 
     $ trurl http://åäö/ --punycode
@@ -264,10 +298,14 @@ Trims data off a query.
 
 *what* is specified as a full name of a name/value pair, or as a word prefix
 (using a single trailing asterisk (`*`)) which makes trurl remove the tuples
-from the query string that match the instruction.
+from the query string that match the instruction. Matching is case
+insensitive. Using `*` alone removes all query pairs, and an empty string
+(`""`) removes pairs with an empty key (such as `?=value`).
 
 To match a literal trailing asterisk instead of using a wildcard, escape it
 with a backslash in front of it. Like `\\*`.
+
+Multiple *--qtrim* options can be provided and all of them are applied.
 
 ## --query-separator [what]
 
@@ -275,7 +313,11 @@ Specify the single letter used for separating query pairs. The default is `&`
 but at least in the past sometimes semicolons `;` or even colons `:` have been
 used for this purpose. If your URL uses something other than the default
 letter, setting the right one makes sure trurl can do its query operations
-properly.
+(*--append*, *--qtrim*, *--trim*, *--replace*, *--replace-append*,
+*--sort-query*, *--get* `{query:...}`, and *--json* `params`) properly.
+
+Only one *--query-separator* option is supported, and its argument must be a
+single character.
 
 Example:
 
@@ -284,12 +326,15 @@ Example:
 
 ## --quiet
 
-Suppress (some) notes and warnings.
+Suppress (some) notes and warnings, including IDN conversion warnings,
+component URL decode warnings in *--get* and *--json*, and long-line warnings
+from *--url-file*.
 
 ## --redirect [URL]
 
 Redirect the URL to this new location. The redirection is performed on the
-base URL, so, if no base URL is specified, no redirection is performed.
+base URL, so, if no base URL is specified, no redirection is performed. Only
+one *--redirect* option is supported.
 
 Example:
 
@@ -298,35 +343,46 @@ Example:
 
 ## --replace [data]
 
-Replaces a URL query.
+Replaces a URL query parameter.
 
-data can either take the form of a single value, or as a key/value pair in the
-shape *foo=bar*. If replace is called on an item that is not in the list of
-queries trurl ignores that item.
+*data* can either take the form of a single key name, or a key/value pair in
+the shape *foo=bar*. Key matching is case sensitive and exact. If the key is
+not present in the query, trurl ignores that item. If the key appears multiple
+times in the query, the first occurrence is replaced and any subsequent
+duplicate occurrences are removed.
 
-trurl URL encodes both sides of the `=` character in the given input data
-argument.
+trurl URL encodes both sides of the `=` character in the given input *data*
+argument. Multiple *--replace* options can be provided and are applied in
+order.
 
 ## --replace-append [data]
 
-Works the same as *--replace*, but trurl appends a missing query string if
-it is not in the query list already.
+Works the same as *--replace*, but trurl appends the query item if the key is
+not in the query list already. Multiple *--replace* and *--replace-append*
+options can be combined, and each independently controls whether a missing key
+is appended.
 
-## -s, --set [component][:]=[data]
+For backwards compatibility, *--force-replace* is accepted as an alias for
+*--replace-append*.
+
+## -s, --set [component][?][:]=[data]
 
 Set this URL component. Setting blank string (`""`) clears the component from
 the URL.
 
-The following components can be set: url, scheme, user, password, options,
-host, port, path, query, fragment and zoneid.
+The following components can be set: scheme, user, password, options, host,
+port, path, query, fragment and zoneid. Only one *--set* option is allowed per
+component.
 
-If a simple `=`-assignment is used, the data is URL encoded when applied. If
-`:=` is used, the data is assumed to already be URL encoded and stored as-is.
+If a simple `=`-assignment is used, the data is URL encoded when applied
+(except when setting `host` to a bracketed IPv6 numerical address like `[::1]`,
+for which URL encoding is automatically disabled). If `:=` is used, the data
+is assumed to already be URL encoded and stored as-is.
 
 If `?=` is used, the set is only performed if the component is not already
 set. It avoids overwriting any already set data.
 
-You can also combine `:` and `?` into `?:=` if desired.
+You can also combine `:` and `?` into `?:=` or `:?=` if desired.
 
 If no URL or *--url-file* argument is provided, trurl tries to create a URL
 using the components provided by the *--set* options. If not enough components
@@ -370,7 +426,12 @@ Outputs URL encoded version of components by default when using *--get* or
 
 ## -v, --version
 
-Show version information and exit.
+Show version information and exit. The output includes the trurl version, the
+runtime and build-time libcurl versions, and a `features:` line listing the
+supported URL capabilities detected from libcurl (such as `get-empty`,
+`imap-options`, `no-guess-scheme`, `normalize-ipv4`, `punycode`,
+`punycode2idn`, `url-strerror`, `white-space`, `zone-id`, `redir-frag`, and
+`auth-no-scheme`).
 
 ## --verify
 
@@ -571,7 +632,11 @@ Example, if you set the query with a leading question mark:
     http://horse/?%3felephant
 
 Query parts are often made up of a series of name=value pairs separated with
-ampersands (`&`), and trurl offers several ways to work with such.
+ampersands (`&`), and trurl offers several ways to work with such. When
+normalizing or modifying queries, spaces are encoded as `+`, asterisks (`*`)
+are kept unencoded, and empty separators (such as `&&` or a trailing `&`) are
+removed. Up to 1000 query pairs per URL are supported for query operations;
+excess pairs produce a warning.
 
 Append a new name value pair to a URL with **--append**:
 
@@ -639,7 +704,7 @@ key/value pairs. The exact set present depends on the given URL.
 ## url
 
 This key exists in every object. It is the complete URL. Affected by
-*--default-port*, *--keep-port*, and *--punycode*.
+*--default-port*, *--keep-port*, *--punycode*, and *--as-idn*.
 
 ## parts
 
@@ -664,7 +729,8 @@ component.
 The normalized hostname. It might be a UTF-8 name if an IDN name was used. It
 can also be a normalized IPv4 or IPv6 address. An IPv6 address always starts
 with a bracket (**[**) - and no other hostnames can contain such a symbol. If
-*--punycode* is used, the punycode version of the host is outputted instead.
+*--punycode* is used, the punycode version of the host is outputted instead; if
+*--as-idn* is used, a punycode hostname is converted to Unicode IDN.
 
 ## parts.port
 The provided port number as a string. If the port number was not provided in
@@ -687,7 +753,9 @@ present, then **host** is an IPv6 numerical address.
 ## params
 
 This key contains an array of query key/value objects. Each such pair is
-listed with "key" and "value" and their respective contents in the output.
+listed with `key` and `value` and their respective contents in the output.
+Keys and values in `params` are always URL decoded (even when *--urlencode* is
+used), and decoded null bytes (`%00`) are represented as `\u0000`.
 
 The key/values are extracted from the query where they are separated by
 ampersands (**&**) - or the user sets with **--query-separator**.
@@ -695,7 +763,8 @@ ampersands (**&**) - or the user sets with **--query-separator**.
 The query pairs are listed in the order of appearance in a left-to-right
 order, but can be made alpha-sorted with **--sort-query**.
 
-It is only present if the URL has a query.
+It is only present if the URL has a query and no errors occurred while
+extracting URL components.
 
 # EXAMPLES
 
