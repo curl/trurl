@@ -331,6 +331,8 @@ TRURL_NORETURN static void show_version(void)
 #ifdef SUPPORTS_ZONEID
   fprintf(stdout, " zone-id");
 #endif
+  if(data->version_num >= 0x080c00) /* 8.12.0 */
+    fprintf(stdout, " redir-frag");
   if(data->version_num >= 0x081600) /* 8.22.0 */
     fprintf(stdout, " auth-no-scheme");
 
