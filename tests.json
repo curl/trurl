@@ -3444,5 +3444,1857 @@
       "stderr": "",
       "returncode": 0
     }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-h"
+      ]
+    },
+    "expected": {
+      "stdout": true,
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--help"
+      ]
+    },
+    "expected": {
+      "stdout": true,
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-v"
+      ]
+    },
+    "expected": {
+      "stdout": true,
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--version"
+      ]
+    },
+    "expected": {
+      "stdout": true,
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--",
+        "-example.com"
+      ]
+    },
+    "expected": {
+      "stdout": "http://-example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-g",
+        "{host}",
+        "--",
+        "--help"
+      ]
+    },
+    "expected": {
+      "stdout": "--help\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-z"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: unknown option: -z\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-zfoo"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: unknown option: -z\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--unknown"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: unknown option: --unknown\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--unknown=val"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: unknown option: --unknown\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "url",
+        "-f"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Missing argument for -f\ntrurl error: Try trurl -h for help\n",
+      "returncode": 3
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "url",
+        "--url-file"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Missing argument for --url-file\ntrurl error: Try trurl -h for help\n",
+      "returncode": 3
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "url",
+        "--iterate"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Missing argument for --iterate\ntrurl error: Try trurl -h for help\n",
+      "returncode": 3
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "url",
+        "--query-separator"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Missing argument for --query-separator\ntrurl error: Try trurl -h for help\n",
+      "returncode": 3
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "url",
+        "--trim"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Missing argument for --trim\ntrurl error: Try trurl -h for help\n",
+      "returncode": 3
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "url",
+        "--qtrim"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Missing argument for --qtrim\ntrurl error: Try trurl -h for help\n",
+      "returncode": 3
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "url",
+        "--force-replace"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: No data passed to replace component\ntrurl error: Try trurl -h for help\n",
+      "returncode": 12
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--redirect",
+        "a",
+        "--redirect",
+        "b"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: only one --redirect is supported\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--query-separator",
+        ";",
+        "--query-separator",
+        ":"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: only one --query-separator is supported\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--query-separator",
+        ""
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: only single-letter query separators are supported\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--trim",
+        "path=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Unsupported trim component: path=foo\ntrurl error: Try trurl -h for help\n",
+      "returncode": 8
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--append",
+        "host=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: --append unsupported component: host=foo\ntrurl error: Try trurl -h for help\n",
+      "returncode": 2
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--punycode",
+        "--as-idn"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: --as-idn is mutually exclusive with --punycode\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--as-idn",
+        "--punycode"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: --punycode is mutually exclusive with --as-idn\ntrurl error: Try trurl -h for help\n",
+      "returncode": 4
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-f",
+        "testfiles/does-not-exist.txt"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: --url-file testfiles/does-not-exist.txt not found\ntrurl error: Try trurl -h for help\n",
+      "returncode": 1
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-f",
+        "-"
+      ],
+      "stdin": "https://curl.se/\n\nhttps://example.org/   \r\n   \t\nftp://example.com"
+    },
+    "expected": {
+      "stdout": "https://curl.se/\nhttps://example.org/\nftp://example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--url-file",
+        "-",
+        "--json"
+      ],
+      "stdin": ""
+    },
+    "expected": {
+      "stdout": "[]\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--url-file=-"
+      ],
+      "stdin": "https://example.org/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl note: skipping long line\n",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{{host}} [[host]]"
+      ]
+    },
+    "expected": {
+      "stdout": "{host}} [[host]]\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "[[host]] {{host}}"
+      ]
+    },
+    "expected": {
+      "stdout": "[host]] {{host}}\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{scheme} [host]"
+      ]
+    },
+    "expected": {
+      "stdout": "https [host]\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "[scheme] {host}"
+      ]
+    },
+    "expected": {
+      "stdout": "https {host}\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "\\a\\z\\"
+      ]
+    },
+    "expected": {
+      "stdout": "\\a\\z\\\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "a\\rb"
+      ]
+    },
+    "expected": {
+      "stdout": "a\nb\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{puny:idn:host}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: idn modifier is mutually exclusive with puny\ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{idn:puny:host}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: puny modifier is mutually exclusive with idn\ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{foo:host}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Bad --get syntax: {foo:host}\ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Bad --get syntax: \ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{:}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: Bad --get syntax: \ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{bogus}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: \"bogus\" is not a recognized URL component\ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{HOST}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: \"HOST\" is not a recognized URL component\ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{default:url}"
+      ]
+    },
+    "expected": {
+      "stdout": "https://example.com:443/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://xn--rksmrgs-5wao1o/",
+        "-g",
+        "{idn:url}"
+      ]
+    },
+    "required": [
+      "punycode2idn"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": "http://räksmörgås/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://xn-----/",
+        "-g",
+        "{idn:host}"
+      ]
+    },
+    "required": [
+      "punycode2idn"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": "xn-----\n",
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/#",
+        "-g",
+        "{must:fragment}"
+      ]
+    },
+    "required": [
+      "get-empty"
+    ],
+    "expected": {
+      "stdout": "\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "-g",
+        "{must:port}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: missing must:port\ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/a%00b",
+        "-g",
+        "{strict:path}"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: problems URL decoding path\ntrurl error: Try trurl -h for help\n",
+      "returncode": 10
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/a%00b",
+        "-g",
+        "{path}",
+        "--quiet"
+      ]
+    },
+    "expected": {
+      "stdout": "\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/?a=1&b=%23&a=%26",
+        "-g",
+        "{url:query:b} {url:query-all:a}"
+      ]
+    },
+    "expected": {
+      "stdout": "%23 1 %26\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/?name=mr%00smith&name=ms%00jones",
+        "-g",
+        "{query-all:name} {:query-all:name}"
+      ]
+    },
+    "expected": {
+      "stdout": "mr.smith ms.jones mr%00smith ms%00jones\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?a=1;b=2",
+        "--query-separator",
+        ";",
+        "-g",
+        "{query:b}"
+      ]
+    },
+    "expected": {
+      "stdout": "2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--set",
+        "bogus=val"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: unknown component: bogus\ntrurl error: Try trurl -h for help\n",
+      "returncode": 5
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--set",
+        "host"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: invalid --set syntax: host\ntrurl error: Try trurl -h for help\n",
+      "returncode": 5
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--set",
+        "=val"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: invalid --set syntax: =val\ntrurl error: Try trurl -h for help\n",
+      "returncode": 5
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "-s",
+        "port=abc"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/\n",
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "-s",
+        "query?:=a=1&b=2"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?a=1&b=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?x=1",
+        "-s",
+        "query?:=a=1&b=2"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?x=1\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "-s",
+        "query:?=a=1&b=2"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?a=1&b=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?x=1",
+        "-s",
+        "query:?=a=1&b=2"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?x=1\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "-s",
+        "path=pony"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/pony\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://user:pass@example.com/a/b?q=1#frag",
+        "-s",
+        "password=",
+        "-s",
+        "path=",
+        "-s",
+        "query=",
+        "-s",
+        "fragment="
+      ]
+    },
+    "expected": {
+      "stdout": "https://user@example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://[fe80::1]/",
+        "-s",
+        "zoneid=eth0"
+      ]
+    },
+    "required": [
+      "zone-id"
+    ],
+    "expected": {
+      "stdout": "http://[fe80::1%25eth0]/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://[fe80::1%eth0]/",
+        "-s",
+        "zoneid="
+      ]
+    },
+    "required": [
+      "zone-id"
+    ],
+    "expected": {
+      "stdout": "http://[fe80::1]/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "imap://user:pass@example.com/",
+        "-s",
+        "options=AUTH=PLAIN"
+      ]
+    },
+    "required": [
+      "imap-options"
+    ],
+    "expected": {
+      "stdout": "imap://user:pass;AUTH%3DPLAIN@example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "imap://user:pass;crazy@example.com/",
+        "-s",
+        "options="
+      ]
+    },
+    "required": [
+      "imap-options"
+    ],
+    "expected": {
+      "stdout": "imap://user:pass@example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "-s",
+        "host="
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl note: not enough input for a URL\n",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "-s",
+        "host=",
+        "--verify"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: not enough input for a URL\ntrurl error: Try trurl -h for help\n",
+      "returncode": 7
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/hello/",
+        "--append",
+        "path=you"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/hello/you\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/hello",
+        "--append",
+        "path=a/b"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/hello/a%2Fb\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/hello",
+        "--append",
+        "path="
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/hello/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--append",
+        "query=a b=c=d"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?a+b=c%3Dd\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?a=1;b=2",
+        "--query-separator",
+        ";",
+        "--append",
+        "query=c=3"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?a=1;b=2;c=3\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://curl.se/a/b/c.html",
+        "--redirect",
+        "../d.html"
+      ]
+    },
+    "expected": {
+      "stdout": "https://curl.se/a/d.html\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://curl.se/a/b/c.html",
+        "--redirect",
+        "/root.html"
+      ]
+    },
+    "expected": {
+      "stdout": "https://curl.se/root.html\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://curl.se/a/b/c.html",
+        "--redirect",
+        "//other.org/path"
+      ]
+    },
+    "expected": {
+      "stdout": "https://other.org/path\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://curl.se/a/b/c.html",
+        "--redirect",
+        "ftp://other.org/file"
+      ]
+    },
+    "expected": {
+      "stdout": "ftp://other.org/file\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://curl.se/a/b/c.html?x=1",
+        "--redirect",
+        "?y=2"
+      ]
+    },
+    "expected": {
+      "stdout": "https://curl.se/a/b/c.html?y=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://curl.se/a/b/c.html",
+        "--redirect",
+        "#sec"
+      ]
+    },
+    "expected": {
+      "stdout": "https://curl.se/a/b/c.html#sec\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--redirect",
+        "http://bad host/"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--redirect",
+        "http://bad host/",
+        "--verify"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": true,
+      "returncode": 9
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-s",
+        "scheme=http",
+        "-s",
+        "host=example.com",
+        "--redirect",
+        "/foo"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://curl.se/a/b.html",
+        "--redirect",
+        "c.html",
+        "-s",
+        "port=8443"
+      ]
+    },
+    "expected": {
+      "stdout": "https://curl.se:8443/a/c.html\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--iterate",
+        "host"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: wrong iterate syntax\ntrurl error: Try trurl -h for help\n",
+      "returncode": 11
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--iterate",
+        "bogus=a b"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: bad component for iterate\ntrurl error: Try trurl -h for help\n",
+      "returncode": 11
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/",
+        "--iterate",
+        "path:=/a%20b"
+      ]
+    },
+    "expected": {
+      "stdout": "https://example.com/a%20b\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-s",
+        "host=example.com",
+        "--iterate=scheme=http https"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/\nhttps://example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com:8080/",
+        "--iterate",
+        "port=80 8080 "
+      ]
+    },
+    "expected": {
+      "stdout": "https://example.com:80/\nhttps://example.com:8080/\nhttps://example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "a.com",
+        "b.com",
+        "--iterate",
+        "scheme=http https"
+      ]
+    },
+    "expected": {
+      "stdout": "http://a.com/\nhttps://a.com/\nhttp://b.com/\nhttps://b.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?UTM_SOURCE=1&keep=2",
+        "--qtrim",
+        "utm_source"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?keep=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?UTM_SOURCE=1&keep=2",
+        "--qtrim",
+        "utm_*"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?keep=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?foo*=1&foobar=2",
+        "--qtrim",
+        "foo\\*"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?foobar=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?a=1&b=2",
+        "--qtrim",
+        "*"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?=1&a=2",
+        "--qtrim",
+        ""
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?a=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--qtrim",
+        "a"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?that=thing",
+        "--replace",
+        "missing=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?that=thing\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/",
+        "--replace",
+        "missing=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?key=old&other=1",
+        "--replace-append",
+        "key=new"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?key=new&other=1\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/",
+        "--replace-append",
+        "key=new"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?key=new\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?a=1&b=2",
+        "--replace",
+        "a=10",
+        "--replace",
+        "b=hello world"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?a=10&b=hello+world\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?a=1;b=2",
+        "--query-separator",
+        ";",
+        "--replace",
+        "b=9"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?a=1;b=9\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?B=1&a=2&C=3",
+        "--sort-query",
+        "--json"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "http://test.org/?a=2&B=1&C=3",
+          "parts": {
+            "scheme": "http",
+            "host": "test.org",
+            "path": "/",
+            "query": "a=2&B=1&C=3"
+          },
+          "params": [
+            {
+              "key": "a",
+              "value": "2"
+            },
+            {
+              "key": "B",
+              "value": "1"
+            },
+            {
+              "key": "C",
+              "value": "3"
+            }
+          ]
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/",
+        "--sort-query"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "-f",
+        "-",
+        "-g",
+        "{scheme}"
+      ],
+      "stdin": "http://example.com/?a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a&a\n"
+    },
+    "expected": {
+      "stdout": "http\n",
+      "stderr": "trurl note: too many query pairs\n",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/%22%08%0c%0a%0d%09%5c%01",
+        "--json"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "http://example.com/%22%08%0C%0A%0D%09%5C%01",
+          "parts": {
+            "scheme": "http",
+            "host": "example.com",
+            "path": "/\"\b\f\n\r\t\\\u0001"
+          }
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--default-port",
+        "--json"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "http://example.com:80/",
+          "parts": {
+            "scheme": "http",
+            "host": "example.com",
+            "port": "80",
+            "path": "/"
+          }
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://åäö/",
+        "--punycode",
+        "--json"
+      ]
+    },
+    "required": [
+      "punycode"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": [
+        {
+          "url": "http://xn--4cab6c/",
+          "parts": {
+            "scheme": "http",
+            "host": "xn--4cab6c",
+            "path": "/"
+          }
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://xn--rksmrgs-5wao1o/",
+        "--as-idn",
+        "--json"
+      ]
+    },
+    "required": [
+      "punycode2idn"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": [
+        {
+          "url": "http://räksmörgås/",
+          "parts": {
+            "scheme": "http",
+            "host": "räksmörgås",
+            "path": "/"
+          }
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/?a=hello+world",
+        "--json"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "https://example.com/?a=hello+world",
+          "parts": {
+            "scheme": "https",
+            "host": "example.com",
+            "path": "/",
+            "query": "a=hello world"
+          },
+          "params": [
+            {
+              "key": "a",
+              "value": "hello world"
+            }
+          ]
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/?=val",
+        "--json"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "https://example.com/?=val",
+          "parts": {
+            "scheme": "https",
+            "host": "example.com",
+            "path": "/",
+            "query": "=val"
+          },
+          "params": [
+            {
+              "key": "",
+              "value": "val"
+            }
+          ]
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/?a=1;b=2",
+        "--query-separator",
+        ";",
+        "--json"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "https://example.com/?a=1;b=2",
+          "parts": {
+            "scheme": "https",
+            "host": "example.com",
+            "path": "/",
+            "query": "a=1;b=2"
+          },
+          "params": [
+            {
+              "key": "a",
+              "value": "1"
+            },
+            {
+              "key": "b",
+              "value": "2"
+            }
+          ]
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--json",
+        "--no-guess-scheme",
+        "bad",
+        "https://example.com/"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "https://example.com/",
+          "parts": {
+            "scheme": "https",
+            "host": "example.com",
+            "path": "/"
+          }
+        }
+      ],
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--default-port"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com:80/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com:8080/",
+        "--default-port"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com:8080/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "foo://example.com/",
+        "--default-port"
+      ]
+    },
+    "expected": {
+      "stdout": "foo://example.com/\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/foo",
+        "--keep-port"
+      ]
+    },
+    "expected": {
+      "stdout": "https://example.com/foo\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--curl",
+        "foo://bar",
+        "https://example.com/"
+      ]
+    },
+    "expected": {
+      "stdout": "https://example.com/\n",
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--curl",
+        "http://example.com/",
+        "-s",
+        "scheme=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/\n",
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--accept-space",
+        "https://example.com/#a b"
+      ]
+    },
+    "required": [
+      "white-space"
+    ],
+    "expected": {
+      "stdout": "https://example.com/#a%20b\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--verify",
+        "https://bad host/"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": true,
+      "returncode": 9
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--no-guess-scheme",
+        "--verify",
+        "ftp.example.com"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": true,
+      "returncode": 9
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://646464646/",
+        "http://246.46.646/",
+        "http://0x14.0xb3022/",
+        "http://012.0.0.1/"
+      ]
+    },
+    "required": [
+      "normalize-ipv4"
+    ],
+    "expected": {
+      "stdout": "http://38.136.68.134/\nhttp://246.46.2.134/\nhttp://20.11.48.34/\nhttp://10.0.0.1/\n",
+      "stderr": "",
+      "returncode": 0
+    }
   }
 ]
