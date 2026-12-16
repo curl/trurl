@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions: {}
+cache-mode: none
 
 env:
   DO_NOT_TRACK: '1'
@@ -103,7 +104,7 @@ jobs:
     env:
       SHELLOPTS: 'igncr'
     steps:
-      - uses: cygwin/cygwin-install-action@3f0a3f9f988f7e96b8c18098ae05eaec175f5b52 # v6.0.2
+      - uses: cygwin/cygwin-install-action@5a1b0cd107181fa6bb6bf3f90d500f4fb3132f18 # v7.0.0
         with:
           site: https://mirrors.kernel.org/sourceware/cygwin/
           work-vol: 'D:'
@@ -164,6 +165,8 @@ jobs:
     runs-on: macos-latest
 
     steps:
+      - uses: $/.github/actions/macos-fix-certs
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

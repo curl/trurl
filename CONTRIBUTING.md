@@ -98,6 +98,9 @@ of what stdout should be if it is a json test, where `"input"` is what trurl acc
 }
 ```
 
+In expected stdout, `%3d` and `%3D` match the same percent-encoded byte.
+This also applies to JSON string values. All text outside the escapes is case-sensitive.
+
 # Tips to make opening a PR easier
 - Run `make checksrc` and `make test-memory` locally before opening a PR. These ran automatically when a PR is opened so you might as well make sure they pass before-hand.
 - Update the man page and the help prompt accordingly. Documentation is annoying but if everyone writes a little it's not bad.
