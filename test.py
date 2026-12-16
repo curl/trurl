@@ -30,7 +30,7 @@ import sys
 from dataclasses import asdict, dataclass
 from os import getcwd, path
 from subprocess import PIPE, Popen, run
-from typing import Any, TextIO
+from typing import Any, Optional, TextIO
 
 PROGNAME = "trurl"
 TESTFILE = "tests.json"
@@ -97,6 +97,7 @@ class TestCase:
         self.runnerCmd = runnerCmd
         self.baseCmd = baseCmd
         self.arguments = testCase["input"]["arguments"]
+        self.stdin: Optional[str] = testCase["input"].get("stdin")
         self.expected = testCase["expected"]
         self.commandOutput: CommandOutput = CommandOutput(None, 0, '')
         self.testPassed: bool = False
@@ -117,6 +118,7 @@ class TestCase:
 
         output = run(
             cmd + args,
+            input=self.stdin,
             capture_output=True,
             encoding="utf-8",
             check=False
