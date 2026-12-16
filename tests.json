@@ -3392,5 +3392,57 @@
       "returncode": 0,
       "stderr": ""
     }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com",
+        "--iterate",
+        "path=one two",
+        "--append",
+        "path=end"
+      ]
+    },
+    "expected": {
+      "stdout": "https://example.com/one/end\nhttps://example.com/two/end\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com",
+        "--iterate",
+        "query:=name=one name=two",
+        "--append",
+        "query=add"
+      ]
+    },
+    "expected": {
+      "stdout": "https://example.com/?name=one&add\nhttps://example.com/?name=two&add\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "example.com/start?first",
+        "--iterate",
+        "scheme=http https",
+        "--iterate",
+        "port=81 82",
+        "--append",
+        "path=end",
+        "--append",
+        "query=last"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com:81/start/end?first&last\nhttp://example.com:82/start/end?first&last\nhttps://example.com:81/start/end?first&last\nhttps://example.com:82/start/end?first&last\n",
+      "stderr": "",
+      "returncode": 0
+    }
   }
 ]

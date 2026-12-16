@@ -248,7 +248,7 @@ TRURL_NORETURN static void help(void)
     "  -f, --url-file [file/-]          - read URLs from file or stdin\n"
     "  -g, --get [{component}s]         - output component(s)\n"
     "  -h, --help                       - this help\n"
-    "      --iterate [component]=[list] - create multiple URL outputs\n"
+    "      --iterate [component]=[list] - output one URL per combination\n"
     "      --json                       - output URL as JSON\n"
     "      --keep-port                  - keep known default ports\n"
     "      --no-guess-scheme            - require scheme in URLs\n"
@@ -340,9 +340,7 @@ TRURL_NORETURN static void show_version(void)
 
 struct iterinfo {
   CURLU *uh;
-  const char *part;
-  size_t plen;
-  const char *ptr;
+  unsigned int setmask; /* components set with --set */
   unsigned int varmask; /* sets 1 << [component] */
 };
 
@@ -1784,113 +1782,92 @@ static void singleurl(struct option *o,
                       struct iterinfo *iinfo,
                       struct curl_slist *iter)
 {
-  CURLU *uh = iinfo->uh;
-  bool first_lap = true;
-  if(!uh) {
-    uh = curl_url();
-    if(!uh)
+  CURLU *base = iinfo->uh;
+  const struct var *v = NULL;
+  const char *word = NULL;
+  size_t prefixlen = 0;
+  if(!base) {
+    base = curl_url();
+    if(!base)
       errorf(o, ERROR_MEM, "out of memory");
     if(url) {
-      CURLUcode rc = seturl(o, uh, url);
+      CURLUcode rc = seturl(o, base, url);
       if(rc) {
-        curl_url_cleanup(uh);
+        curl_url_cleanup(base);
         verify(o, ERROR_BADURL, "%s [%s]", curl_url_strerror(rc), url);
         return;
       }
       if(o->redirect) {
-        rc = seturl(o, uh, o->redirect);
+        rc = seturl(o, base, o->redirect);
         if(rc) {
-          curl_url_cleanup(uh);
+          curl_url_cleanup(base);
           verify(o, ERROR_BADURL, "invalid redirection: %s [%s]",
                  curl_url_strerror(rc), o->redirect);
           return;
         }
       }
     }
+    iinfo->setmask = set(base, o);
   }
+
+  if(iter) {
+    const char *part = iter->data;
+    const char *sep = strchr(part, '=');
+    size_t plen;
+    if(!sep)
+      errorf(o, ERROR_ITER, "wrong iterate syntax");
+    /* Keep the full assignment prefix, including :=, for every value. */
+    word = sep + 1;
+    prefixlen = word - part;
+    plen = sep - part;
+    if(plen && sep[-1] == ':')
+      plen--;
+    v = comp2var(part, plen);
+    if(!v) {
+      curl_url_cleanup(base);
+      errorf(o, ERROR_ITER, "bad component for iterate");
+    }
+    if(iinfo->varmask & (1 << v->part)) {
+      curl_url_cleanup(base);
+      errorf(o, ERROR_ITER, "duplicate component for iterate: %s", v->name);
+    }
+    if(iinfo->setmask & (1 << v->part)) {
+      curl_url_cleanup(base);
+      errorf(o, ERROR_ITER,
+             "duplicate --iterate and --set for component %s", v->name);
+    }
+  }
+
   do {
+    CURLU *uh = base;
     struct curl_slist *p;
     bool url_is_invalid = false;
     bool query_is_modified = false;
-    unsigned setmask = 0;
-
-    /* set everything */
-    setmask = set(uh, o);
 
     if(iter) {
       char iterbuf[1024];
-      /* "part=item1 item2 item2" */
-      const char *part;
-      size_t plen;
-      const char *w;
-      size_t wlen;
-      const char *sep;
-      const char *sepw;
-      bool urlencode = true;
-      const struct var *v;
+      const char *sep = strchr(word, ' ');
+      size_t wlen = sep ? (size_t)(sep - word) : strlen(word);
+      (void)curl_msnprintf(iterbuf, sizeof(iterbuf), "%.*s%.*s",
+                           (int)prefixlen, iter->data, (int)wlen, word);
+      word = sep ? sep + 1 : NULL;
 
-      if(!iinfo->ptr) {
-        part = iter->data;
-        sep = strchr(part, '=');
-        if(!sep)
-          errorf(o, ERROR_ITER, "wrong iterate syntax");
-        plen = sep - part;
-        if(sep[-1] == ':') {
-          urlencode = false;
-          plen--;
-        }
-        w = sep + 1;
-        /* store for next lap */
-        iinfo->part = part;
-        iinfo->plen = plen;
-        v = comp2var(part, plen);
-        if(!v) {
-          curl_url_cleanup(uh);
-          errorf(o, ERROR_ITER, "bad component for iterate");
-        }
-        if(iinfo->varmask & (1 << v->part)) {
-          curl_url_cleanup(uh);
-          errorf(o, ERROR_ITER,
-                       "duplicate component for iterate: %s", v->name);
-        }
-        if(setmask & (1 << v->part)) {
-          curl_url_cleanup(uh);
-          errorf(o, ERROR_ITER,
-                 "duplicate --iterate and --set for component %s", v->name);
-        }
-      }
-      else {
-        part = iinfo->part;
-        plen = iinfo->plen;
-        v = comp2var(part, plen);
-        w = iinfo->ptr;
-      }
-
-      sepw = strchr(w, ' ');
-      if(sepw) {
-        wlen = sepw - w;
-        iinfo->ptr = sepw + 1; /* next word is here */
-      }
-      else {
-        /* last word */
-        wlen = strlen(w);
-        iinfo->ptr = NULL;
-      }
-      (void)curl_msnprintf(iterbuf, sizeof(iterbuf),
-                           "%.*s%s=%.*s", (int)plen, part,
-                           urlencode ? "" : ":",
-                           (int)wlen, w);
+      /* Do not carry changes from one iteration into the next. */
+      uh = curl_url_dup(base);
+      if(!uh)
+        errorf(o, ERROR_MEM, "out of memory");
       setone(uh, iterbuf, o);
       if(iter->next) {
-        struct iterinfo info;
-        memset(&info, 0, sizeof(info));
+        struct iterinfo info = *iinfo;
         info.uh = uh;
-        info.varmask = iinfo->varmask | (1 << v->part);
+        info.varmask |= (1 << v->part);
         singleurl(o, url, &info, iter->next);
+        curl_url_cleanup(uh);
+        continue;
       }
     }
 
-    if(first_lap) {
+    {
       /* extract the current path */
       char *opath;
       char *cpath;
@@ -1948,12 +1925,10 @@ static void singleurl(struct option *o,
     /* replace parts */
     query_is_modified |= replace(o);
 
-    if(first_lap) {
-      /* append query segments */
-      for(p = o->append_query; p; p = p->next) {
-        addqpair(p->data, strlen(p->data), o->jsonout);
-        query_is_modified = true;
-      }
+    /* append query segments */
+    for(p = o->append_query; p; p = p->next) {
+      addqpair(p->data, strlen(p->data), o->jsonout);
+      query_is_modified = true;
     }
 
     /* sort query */
@@ -1997,9 +1972,7 @@ static void singleurl(struct option *o,
       }
     }
 
-    if(iter && iter->next)
-      ;
-    else if(url_is_invalid)
+    if(url_is_invalid)
       ;
     else if(o->jsonout)
       json(o, uh);
@@ -2023,10 +1996,11 @@ static void singleurl(struct option *o,
 
     o->urls++;
 
-    first_lap = false;
-  } while(iinfo->ptr);
+    if(iter)
+      curl_url_cleanup(uh);
+  } while(word);
   if(!iinfo->uh)
-    curl_url_cleanup(uh);
+    curl_url_cleanup(base);
 }
 
 int main(int argc, const char **argv)

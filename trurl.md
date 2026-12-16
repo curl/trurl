@@ -201,12 +201,14 @@ All other text in the format string is shown as-is.
 
 Show the help output.
 
-## --iterate [component]=[item1 item2 ...]
+## --iterate [component][:]=[item1 item2 ...]
 
 Set the component to multiple values and output the result once for each
 iteration. Several combined iterations are allowed to generate combinations,
 but only one *--iterate* option per component. The listed items to iterate
-over should be separated by single spaces.
+over should be separated by single spaces. As with *--set*, use `:=` for
+items that are already URL encoded. trurl applies each *--append* option
+once to every generated URL.
 
 Example:
 
