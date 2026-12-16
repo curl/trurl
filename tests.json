@@ -5299,5 +5299,295 @@
       "stderr": "",
       "returncode": 0
     }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/?foo&bar=1",
+        "-g",
+        "{query:foo}"
+      ]
+    },
+    "expected": {
+      "stdout": "\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "https://example.com/?a&foo&foo=1",
+        "-g",
+        "{query:foo}"
+      ]
+    },
+    "expected": {
+      "stdout": "1\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää/",
+        "http://example.com/",
+        "--punycode",
+        "--json"
+      ]
+    },
+    "required": [
+      "punycode"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": [
+        {
+          "url": "http://example.com/",
+          "parts": {
+            "scheme": "http",
+            "host": "example.com",
+            "path": "/"
+          }
+        }
+      ],
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää/",
+        "--punycode",
+        "--json",
+        "--verify"
+      ]
+    },
+    "required": [
+      "punycode"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": [],
+      "stderr": true,
+      "returncode": 9
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää/",
+        "-g",
+        "{puny:url}"
+      ]
+    },
+    "required": [
+      "punycode"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": "\n",
+      "stderr": true,
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää/",
+        "-g",
+        "{puny:url}",
+        "--verify"
+      ]
+    },
+    "required": [
+      "punycode"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": "",
+      "stderr": true,
+      "returncode": 9
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?foobar=1&foo=2",
+        "--replace",
+        "foo=bar"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?foobar=1&foo=bar\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?foobar=1&bar=2",
+        "--replace",
+        "foo=baz"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?foobar=1&bar=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?that=thing&key=foo",
+        "--replace",
+        "key",
+        "--json"
+      ]
+    },
+    "expected": {
+      "stdout": [
+        {
+          "url": "http://test.org/?that=thing&key",
+          "parts": {
+            "scheme": "http",
+            "host": "test.org",
+            "path": "/",
+            "query": "that=thing&key"
+          },
+          "params": [
+            {
+              "key": "that",
+              "value": "thing"
+            },
+            {
+              "key": "key",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?key=val",
+        "--replace=key=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?key=foo\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?that=thing",
+        "--replace-append=key=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?that=thing&key=foo\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://test.org/?that=thing",
+        "--force-replace=key=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "http://test.org/?that=thing&key=foo\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/?c=3",
+        "--replace",
+        "a=1",
+        "--replace-append",
+        "b=2"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?c=3&b=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--iterate",
+        "query:=a=1 b=2"
+      ]
+    },
+    "expected": {
+      "stdout": "http://example.com/?a=1\nhttp://example.com/?b=2\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--iterate",
+        "=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: wrong iterate syntax\ntrurl error: Try trurl -h for help\n",
+      "returncode": 11
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "http://example.com/",
+        "--iterate",
+        ":=foo"
+      ]
+    },
+    "expected": {
+      "stdout": "",
+      "stderr": "trurl error: bad component for iterate\ntrurl error: Try trurl -h for help\n",
+      "returncode": 11
+    }
+  },
+  {
+    "input": {
+      "arguments": [
+        "--as-idn",
+        "http://xn-----/",
+        "http://xn--rksmrgs-5wao1o/"
+      ]
+    },
+    "required": [
+      "punycode2idn"
+    ],
+    "encoding": "UTF-8",
+    "expected": {
+      "stdout": "http://xn-----/\nhttp://räksmörgås/\n",
+      "stderr": true,
+      "returncode": 0
+    }
   }
 ]

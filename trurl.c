@@ -108,11 +108,12 @@ typedef enum {
 #define REPLACE_NULL_BYTE '.' /* for query:key extractions */
 
 enum {
-  VARMODIFIER_URLENCODED = 1 << 1,
-  VARMODIFIER_DEFAULT    = 1 << 2,
-  VARMODIFIER_PUNY       = 1 << 3,
-  VARMODIFIER_PUNY2IDN   = 1 << 4,
-  VARMODIFIER_EMPTY      = 1 << 8,
+  VARMODIFIER_URLENCODED  = 1 << 1,
+  VARMODIFIER_DEFAULT     = 1 << 2,
+  VARMODIFIER_PUNY        = 1 << 3,
+  VARMODIFIER_PUNY2IDN    = 1 << 4,
+  VARMODIFIER_NO_PUNY2IDN = 1 << 5,
+  VARMODIFIER_EMPTY       = 1 << 8,
 };
 
 struct var {
@@ -372,7 +373,6 @@ struct option {
   bool urlencode;
   bool end_of_options;
   bool quiet_warnings;
-  bool force_replace;
 
   /* -- stats -- */
   unsigned int urls;
@@ -562,14 +562,19 @@ static void trimadd(struct option *o,
 }
 
 static void replaceadd(struct option *o,
-                       const char *replace_list) /* [component]=[data] */
+                       const char *replace_list, /* [component]=[data] */
+                       bool append)
 {
   if(replace_list) {
     char *urle = encodeassign(replace_list);
     if(urle) {
-      struct curl_slist *n = curl_slist_append(o->replace_list, urle);
-      if(n)
-        o->replace_list = n;
+      char *entry = curl_maprintf("%c%s", append ? 'A' : 'R', urle);
+      if(entry) {
+        struct curl_slist *n = curl_slist_append(o->replace_list, entry);
+        if(n)
+          o->replace_list = n;
+        curl_free(entry);
+      }
       curl_free(urle);
     }
   }
@@ -724,14 +729,13 @@ static int getarg(struct option *o,
     o->urlencode = true;
   else if(!strcmp("--quiet", flag))
     o->quiet_warnings = true;
-  else if(!strcmp("--replace", flag)) {
-    replaceadd(o, arg);
+  else if(longarg("--replace", flag)) {
+    replaceadd(o, arg, false);
     *usedarg = gap;
   }
-  else if(!strcmp("--replace-append", flag) ||
-          !strcmp("--force-replace", flag)) { /* the initial name */
-    replaceadd(o, arg);
-    o->force_replace = true;
+  else if(longarg("--replace-append", flag) ||
+          longarg("--force-replace", flag)) { /* the initial name */
+    replaceadd(o, arg, true);
     *usedarg = gap;
   }
   else
@@ -747,7 +751,8 @@ static void showqkey(FILE *stream, const char *key, size_t klen,
   struct string *qp = urldecode ? qpairsdec : qpairs;
 
   for(i = 0; i < nqpairs; i++) {
-    if(!strncmp(key, qp[i].str, klen) && (qp[i].str[klen] == '=')) {
+    if((qp[i].len > klen) && !memcmp(key, qp[i].str, klen) &&
+       (qp[i].str[klen] == '=')) {
       if(shown)
         fputc(' ', stream);
       fprintf(stream, "%.*s", (int)(qp[i].len - klen - 1),
@@ -784,7 +789,8 @@ static CURLUcode geturlpart(struct option *o, int modifiers, CURLU *uh,
                   CURLU_PUNYCODE : 0)|
 #endif
 #ifdef SUPPORTS_PUNY2IDN
-                 (((modifiers & VARMODIFIER_PUNY2IDN) || o->puny2idn) ?
+                 (!(modifiers & VARMODIFIER_NO_PUNY2IDN) &&
+                  ((modifiers & VARMODIFIER_PUNY2IDN) || o->puny2idn) ?
                   CURLU_PUNY2IDN : 0) |
 #endif
 #ifdef SUPPORTS_GET_EMPTY
@@ -797,10 +803,11 @@ static CURLUcode geturlpart(struct option *o, int modifiers, CURLU *uh,
 #ifdef SUPPORTS_PUNY2IDN
   /* retry get w/ out puny2idn to handle invalid punycode conversions */
   if(rc == CURLUE_BAD_HOSTNAME &&
+     !(modifiers & VARMODIFIER_NO_PUNY2IDN) &&
      (o->puny2idn || (modifiers & VARMODIFIER_PUNY2IDN))) {
     curl_free(*out);
     modifiers &= ~VARMODIFIER_PUNY2IDN;
-    o->puny2idn = false;
+    modifiers |= VARMODIFIER_NO_PUNY2IDN;
     trurl_warnf(o, "Error converting url to IDN [%s]", curl_url_strerror(rc));
     return geturlpart(o, modifiers, uh, part, out);
   }
@@ -835,6 +842,8 @@ static void showurl(FILE *stream, struct option *o, int modifiers, CURLU *uh)
   char *url;
   CURLUcode rc = geturlpart(o, modifiers, uh, CURLUPART_URL, &url);
   if(rc) {
+    if(o->verify)
+      curl_url_cleanup(uh);
     verify(o, ERROR_BADURL, "invalid url [%s]", curl_url_strerror(rc));
     return;
   }
@@ -1149,7 +1158,7 @@ static void jsonString(FILE *stream, const char *in, size_t len,
   fputc('\"', stream);
 }
 
-static void json(struct option *o, CURLU *uh)
+static bool json(struct option *o, CURLU *uh)
 {
   int i;
   bool first = true;
@@ -1157,8 +1166,10 @@ static void json(struct option *o, CURLU *uh)
   CURLUcode rc = geturlpart(o, 0, uh, CURLUPART_URL, &url);
   bool params_errors;
   if(rc) {
+    if(o->verify)
+      curl_url_cleanup(uh);
     verify(o, ERROR_BADURL, "invalid url [%s]", curl_url_strerror(rc));
-    return;
+    return false;
   }
   printf("%s\n  {\n    \"url\": ", o->urls ? "," : "");
   jsonString(stdout, url, strlen(url), false);
@@ -1236,6 +1247,7 @@ static void json(struct option *o, CURLU *uh)
     fputs("\n    ]", stdout);
   }
   fputs("\n  }", stdout);
+  return true;
 }
 
 /* --trim query="utm_*" */
@@ -1627,9 +1639,10 @@ static bool replace(struct option *o)
   for(node = o->replace_list; node; node = node->next) {
     struct string key;
     struct string value;
+    bool force_replace = (node->data[0] == 'A');
     bool replaced = false;
     size_t i;
-    key.str = node->data;
+    key.str = node->data + 1;
     value.str = strchr(key.str, '=');
     if(value.str) {
       key.len = value.str++ - key.str;
@@ -1643,9 +1656,12 @@ static bool replace(struct option *o)
     for(i = 0; i < nqpairs; i++) {
       char *q = qpairs[i].str;
       struct string *pdec, *p;
+      size_t full_len;
 
       /* not the correct query, move on */
-      if(strncmp(q, key.str, key.len))
+      if(!qpairs[i].len || (qpairs[i].len < key.len) ||
+         strncmp(q, key.str, key.len) ||
+         (q[key.len] != '=' && q[key.len] != '\0'))
         continue;
       free(qpairs[i].str);
       free(qpairsdec[i].str);
@@ -1657,9 +1673,9 @@ static bool replace(struct option *o)
         qpairsdec[i].str = xstrdup(o, "");
         continue;
       }
-      pdec = memdupdec(key.str, key.len + value.len + 1, o->jsonout);
-      p = memdupzero(key.str, key.len + value.len + (value.str ? 1 : 0),
-                     &query_is_modified);
+      full_len = key.len + value.len + (value.str ? 1 : 0);
+      pdec = memdupdec(key.str, full_len, o->jsonout);
+      p = memdupzero(key.str, full_len, &query_is_modified);
       if(!p || !pdec) {
         free(pdec);
         free(p);
@@ -1674,7 +1690,7 @@ static bool replace(struct option *o)
       query_is_modified = replaced = true;
     }
 
-    if(!replaced && o->force_replace) {
+    if(!replaced && force_replace) {
       addqpair(key.str, strlen(key.str), o->jsonout);
       query_is_modified = true;
     }
@@ -1814,8 +1830,10 @@ static void singleurl(struct option *o,
     const char *part = iter->data;
     const char *sep = strchr(part, '=');
     size_t plen;
-    if(!sep)
+    if(!sep || (sep == part)) {
+      curl_url_cleanup(base);
       errorf(o, ERROR_ITER, "wrong iterate syntax");
+    }
     /* Keep the full assignment prefix, including :=, for every value. */
     word = sep + 1;
     prefixlen = word - part;
@@ -1974,11 +1992,14 @@ static void singleurl(struct option *o,
 
     if(url_is_invalid)
       ;
-    else if(o->jsonout)
-      json(o, uh);
+    else if(o->jsonout) {
+      if(json(o, uh))
+        o->urls++;
+    }
     else if(o->format) {
       /* custom output format */
       get(o, uh);
+      o->urls++;
     }
     else {
       /* default output is full URL */
@@ -1987,14 +2008,13 @@ static void singleurl(struct option *o,
       if(!rc) {
         printf("%s\n", nurl);
         curl_free(nurl);
+        o->urls++;
       }
     }
 
     fflush(stdout);
 
     freeqpairs();
-
-    o->urls++;
 
     if(iter)
       curl_url_cleanup(uh);
