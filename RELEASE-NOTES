@@ -1,15 +1,25 @@
-# trurl 0.16.1
+# trurl 0.16.2
 
-## Bugfixes
+## Changes
 
-- COPYING: add the "and many contributors" text from the curl license
-- scripts: import cd2nroff from curl
-- trurl: handle zero length query pairs
-- trurl.md: fix typo in --replace-append
-- Update README.md to link to the getting trurl wiki page
-- Autogenerate ZSH completions based on trurl.md
-- Makefile: only create MANDIR when manpage is installed
+- 144 new test cases (before 207, now 351)
+- add `SECURITY.md`
+- allow URLs without hostname
+- cmake: add support
+- constify `strchr()`/`memchr()` results
+- do not free the options before verify() when it returns
+- fix C compiler warnings
+- fix imap protocol detection
+- help: show the optional colon for --iterate and --set
+- keep --iterate results independent
+- lots of smaller mistakes fixed
+- tests: ignore hex digit case in percent escapes
+- trurl.md: fix several typos
+- trurl.md: much extended
+- use curl_free() on a pointer coming from curl_maprintf()
 
 Contributors to this release:
 
- Daniel Stenberg, Jacob Mealey, Sertonix
+  Arpit Gupta, Caleb Maclennan, Carlos Henrique Lima Melara,
+  Christian Sagstetter, Dan Fandrich, Daniel Stenberg,
+  Jacob Mealey, Nate Eagleson, Viktor Szakats, Vlad George Iftode
