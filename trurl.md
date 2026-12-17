@@ -753,9 +753,9 @@ present, then **host** is an IPv6 numerical address.
 ## params
 
 This key contains an array of query key/value objects. Each such pair is
-listed with "key" and "value" and their respective contents in the output.
+listed with `key` and `value` and their respective contents in the output.
 Keys and values in `params` are always URL decoded (even when *--urlencode* is
-used), and decoded null bytes (`%00`) are represented as `\\u0000`.
+used), and decoded null bytes (`%00`) are represented as `\u0000`.
 
 The key/values are extracted from the query where they are separated by
 ampersands (**&**) - or the user sets with **--query-separator**.
