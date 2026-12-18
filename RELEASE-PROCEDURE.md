@@ -7,7 +7,7 @@ SPDX-License-Identifier: curl
 trurl release procedure - how to do a release
 ==============================================
 
-in the source code repo
+in the source code repository
 -----------------------
 
 - edit `RELEASE-NOTES` to be accurate

@@ -1,0 +1,67 @@
+# Copyright (C) Daniel Stenberg, <daniel@haxx.se>, et al.
+#
+# SPDX-License-Identifier: curl
+
+# This workflow contains tests that operate on documentation files only. Some
+# checks modify the source so they cannot be combined into a single job.
+
+name: 'Docs'
+
+'on':
+  push:
+    branches:
+      - master
+      - 'curl-*'
+      - '*/ci'
+    paths:
+      - '.github/workflows/checkdocs.yml'
+      - '.github/scripts/pyspelling.words'
+      - '.github/scripts/pyspelling.yaml'
+      - '.github/scripts/requirements.txt'
+      - '.github/actions/pkg-install/action.yml'
+      - '**.md'
+  pull_request:
+    branches:
+      - master
+    paths:
+      - '.github/workflows/checkdocs.yml'
+      - '.github/scripts/pyspelling.words'
+      - '.github/scripts/pyspelling.yaml'
+      - '.github/scripts/requirements.txt'
+      - '.github/actions/pkg-install/action.yml'
+      - '**.md'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions: {}
+cache-mode: none
+
+env:
+  DO_NOT_TRACK: '1'
+
+jobs:
+  pyspelling:
+    name: 'pyspelling'
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'install prereqs'
+        timeout-minutes: 2
+        uses: ./.github/actions/pkg-install
+        with:
+          apt: aspell aspell-en
+          pip: -r .github/scripts/requirements.txt
+
+      - name: 'check spelling'
+        run: |
+          source ~/venv/bin/activate
+          # setup the custom wordlist
+          grep -v '^#' .github/scripts/pyspelling.words > wordlist.txt
+          aspell --version
+          pyspelling --version
+          pyspelling --verbose --jobs 5 --config .github/scripts/pyspelling.yaml
