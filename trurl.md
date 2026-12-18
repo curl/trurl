@@ -60,7 +60,7 @@ Long options can be provided either as `--flag argument` or as
 `--flag=argument`. Short options that take an argument can be provided either
 as `-s argument` or attached directly as `-sargument`.
 
-## -a, --append [component]=[data]
+## `-a, --append [component]=[data]`
 
 Append data to a component. This can only append data to the path and the
 query components.
@@ -74,7 +74,7 @@ separated with an ampersand (`&`), or the character configured with
 one is kept verbatim and both sides of the first occurrence are URL encoded
 separately.
 
-## --accept-space
+## `--accept-space`
 
 When set, trurl tries to accept spaces as part of the URL and instead URL
 encode such occurrences accordingly.
@@ -82,7 +82,7 @@ encode such occurrences accordingly.
 According to RFC 3986, a space cannot legally be part of a URL. This option
 provides a best-effort to convert the provided string into a valid URL.
 
-## --as-idn
+## `--as-idn`
 
 Converts a punycode ASCII hostname to its original International Domain Name
 in Unicode. If the hostname is not using punycode then the original hostname
@@ -91,11 +91,11 @@ warning (unless *--quiet* is used) and outputs the original hostname as-is.
 
 This option is mutually exclusive with *--punycode*.
 
-## --curl
+## `--curl`
 
 Only accept URL schemes supported by libcurl.
 
-## --default-port
+## `--default-port`
 
 When set, trurl uses the scheme's default port number for URLs with a known
 scheme, and without an explicit port number.
@@ -105,7 +105,7 @@ supported by libcurl.
 
 This affects normal URL output as well as *--get* and *--json*.
 
-## -f, --url-file [filename]
+## `-f, --url-file [filename]`
 
 Read URLs to work on from the given file. Use the filename `-` (a single
 minus) to tell trurl to read the URLs from stdin.
@@ -121,7 +121,7 @@ they are encountered (unless *--quiet* is used).
 Only one *--url-file* option is supported. When *--url-file* is used, URL
 arguments given on the command line are ignored.
 
-## -g, --get [format]
+## `-g, --get [format]`
 
 Output text and URL data according to the provided format string. Only one
 *--get* option is supported, and it is mutually exclusive with *--json*.
@@ -221,11 +221,11 @@ The *format* string supports the following backslash sequences:
 
 All other text in the format string is shown as-is.
 
-## -h, --help
+## `-h, --help`
 
 Show the help output.
 
-## --iterate [component][:]=[item1 item2 ...]
+## `--iterate [component][:]=[item1 item2 ...]`
 
 Set the component to multiple values and output the result once for each
 iteration. Several combined iterations are allowed to generate combinations,
@@ -245,7 +245,7 @@ Example:
     https://example.com:22/
     https://example.com:80/
 
-## --json
+## `--json`
 
 Outputs all set components of the URLs as JSON objects. All components of the
 URL that have data get populated in the parts object using their component
@@ -258,7 +258,7 @@ trurl outputs an empty JSON array (`[]`). If *--verify* triggers an error
 after some URLs have already been output, the JSON array is still properly
 terminated before exiting.
 
-## --keep-port
+## `--keep-port`
 
 By default, trurl removes default port numbers from URLs with a known scheme
 even if they are explicitly specified in the input URL. This option makes
@@ -269,7 +269,7 @@ Example:
     $ trurl https://example.com:443/ --keep-port
     https://example.com:443/
 
-## --no-guess-scheme
+## `--no-guess-scheme`
 
 Disables libcurl's scheme guessing feature. URLs that do not contain a scheme
 are treated as invalid URLs.
@@ -279,7 +279,7 @@ Example:
     $ trurl example.com --no-guess-scheme
     trurl note: Bad scheme [example.com]
 
-## --punycode
+## `--punycode`
 
 Uses the punycode version of the hostname, which is how International Domain
 Names are converted into plain ASCII. If the hostname is not using IDN, the
@@ -292,7 +292,7 @@ Example:
     $ trurl http://åäö/ --punycode
     http://xn--4cab6c/
 
-## --qtrim [what]
+## `--qtrim [what]`
 
 Trims data off a query.
 
@@ -307,7 +307,7 @@ with a backslash in front of it. Like `\\*`.
 
 Multiple *--qtrim* options can be provided and all of them are applied.
 
-## --query-separator [what]
+## `--query-separator [what]`
 
 Specify the single letter used for separating query pairs. The default is `&`
 but at least in the past sometimes semicolons `;` or even colons `:` have been
@@ -324,13 +324,13 @@ Example:
     $ trurl "https://curl.se?b=name:a=age" --sort-query --query-separator ":"
     https://curl.se/?a=age:b=name
 
-## --quiet
+## `--quiet`
 
 Suppress (some) notes and warnings, including IDN conversion warnings,
 component URL decode warnings in *--get* and *--json*, and long-line warnings
 from *--url-file*.
 
-## --redirect [URL]
+## `--redirect [URL]`
 
 Redirect the URL to this new location. The redirection is performed on the
 base URL, so, if no base URL is specified, no redirection is performed. Only
@@ -341,7 +341,7 @@ Example:
     $ trurl --url https://curl.se/we/are.html --redirect ../here.html
     https://curl.se/here.html
 
-## --replace [data]
+## `--replace [data]`
 
 Replaces a URL query parameter.
 
@@ -355,7 +355,7 @@ trurl URL encodes both sides of the `=` character in the given input *data*
 argument. Multiple *--replace* options can be provided and are applied in
 order.
 
-## --replace-append [data]
+## `--replace-append [data]`
 
 Works the same as *--replace*, but trurl appends the query item if the key is
 not in the query list already. Multiple *--replace* and *--replace-append*
@@ -365,7 +365,7 @@ is appended.
 For backwards compatibility, *--force-replace* is accepted as an alias for
 *--replace-append*.
 
-## -s, --set [component][?][:]=[data]
+## `-s, --set [component][?][:]=[data]`
 
 Set this URL component. Setting blank string (`""`) clears the component from
 the URL.
@@ -388,13 +388,13 @@ If no URL or *--url-file* argument is provided, trurl tries to create a URL
 using the components provided by the *--set* options. If not enough components
 are specified, this fails.
 
-## --sort-query
+## `--sort-query`
 
 The "variable=content" tuplets in the query component are sorted in a case
 insensitive alphabetical order. This helps making URLs identical that
 otherwise only had their query pairs in different orders.
 
-## --trim [component]=[what]
+## `--trim [component]=[what]`
 
 Deprecated: use **--qtrim**.
 
@@ -407,7 +407,7 @@ string that match the instruction.
 To match a literal trailing asterisk instead of using a wildcard, escape it
 with a backslash in front of it. Like `\\*`.
 
-## --url [URL]
+## `--url [URL]`
 
 Set the input URL to work with. The URL may be provided without a scheme,
 which then typically is not actually a legal URL but trurl tries to figure
@@ -419,12 +419,12 @@ Providing multiple URLs makes trurl act on all URLs in a serial fashion.
 If the URL cannot be parsed for whatever reason, trurl simply moves on to
 the next provided URL - unless *--verify* is used.
 
-## --urlencode
+## `--urlencode`
 
 Outputs URL encoded version of components by default when using *--get* or
 *--json*.
 
-## -v, --version
+## `-v, --version`
 
 Show version information and exit. The output includes the trurl version, the
 runtime and build-time libcurl versions, and a `features:` line listing the
@@ -433,14 +433,14 @@ supported URL capabilities detected from libcurl (such as `get-empty`,
 `punycode2idn`, `url-strerror`, `white-space`, `zone-id`, `redir-frag`, and
 `auth-no-scheme`).
 
-## --verify
+## `--verify`
 
 When a URL is provided, return error immediately if it does not parse as a
 valid URL. In normal cases, trurl can forgive a bad URL input.
 
 # URL COMPONENTS
 
-## scheme
+## `scheme`
 
 This is the leading character sequence of a URL, excluding the "://"
 separator. It cannot be specified URL encoded.
@@ -459,7 +459,7 @@ Examples:
     $ trurl odd -g '{scheme}' --no-guess-scheme
     trurl note: Bad scheme [odd]
 
-## user
+## `user`
 
 After the scheme separator, there can be a username provided. If it ends with
 a colon (`:`), there is a password provided. If it ends with an at character
@@ -470,7 +470,7 @@ Example:
     $ trurl https://user%3a%40:secret@odd/ -g '{user}'
     user:@
 
-## password
+## `password`
 
 If the password ends with a semicolon (`;`) there is an options field
 following. This field is only accepted by trurl for URLs using the IMAP
@@ -481,7 +481,7 @@ Example:
     $ trurl https://user:secr%65t@odd/ -g '{password}'
     secret
 
-## options
+## `options`
 
 This field can only end with an at character (`@`) that separates the options
 from the hostname.
@@ -498,7 +498,7 @@ the password:
 We strongly advice users to %-encode `;`, `:` and `@` in URLs of course to
 reduce the risk for confusions.
 
-## host
+## `host`
 
 The host component is the hostname or a numerical IP address. If a hostname is
 provided, it can be an International Domain Name non-ASCII characters. A
@@ -545,7 +545,7 @@ Examples:
     $ trurl http://0x14.0xb3022/
     http://20.11.48.34/
 
-## zoneid
+## `zoneid`
 
 If the provided host is an IPv6 address, it might contain a specific zoneid. A
 number or a network interface name normally.
@@ -555,7 +555,7 @@ Example:
     $ trurl 'http://[2001:9b1::f358:1ba4:7b97:364b%enp3s0]/' -g '{zoneid}'
     enp3s0
 
-## port
+## `port`
 
 If the host ends with a colon (`:`) then a port number follows. It is a 16 bit
 decimal number that may not be URL encoded.
@@ -585,7 +585,7 @@ Example:
     $ trurl http:/a:80 --keep-port
     http://a:80/
 
-## path
+## `path`
 
 A URL path is assumed to always start with and contain at least a slash (`/`),
 even if none is actually provided in the URL.
@@ -603,7 +603,7 @@ When setting the path, trurl will inject a leading slash if none is provided:
     $ trurl http://hello -s path="/pony"
     http://hello/pony
 
-If the input path contains dotdot or dot-slash sequences, they are normalized
+If the input path contains dot-dot or dot-slash sequences, they are normalized
 away.
 
 Example:
@@ -616,7 +616,7 @@ You can append a new segment to an existing path with **--append** like this:
     $ trurl http://twelve/three?hello --append path=four
     http://twelve/three/four?hello
 
-## query
+## `query`
 
 The query part does not include the leading question mark (`?`) separator when
 extracted with trurl.
@@ -666,7 +666,7 @@ pattern with **--qtrim**:
     $ trurl 'https://example.com?a12=hej&a23=moo&b12=foo' --qtrim a*'
     https://example.com/?b12=foo
 
-## fragment
+## `fragment`
 
 The fragment part does not include the leading hash sign (`#`) separator when
 extracted with trurl.
@@ -684,7 +684,7 @@ Example, if you set the fragment with a leading hash sign:
 The fragment part of a URL is for local purposes only. The data in there is
 never actually sent over the network when a URL is used for transfers.
 
-## url
+## `url`
 
 trurl supports **url** as a named component for **--get** to allow for more
 powerful outputs, but of course it is not actually a "component"; it is the
@@ -701,56 +701,56 @@ The *--json* option outputs a JSON array with one or more objects. One for
 each URL. Each URL JSON object contains a number of properties, a series of
 key/value pairs. The exact set present depends on the given URL.
 
-## url
+## `url`
 
 This key exists in every object. It is the complete URL. Affected by
 *--default-port*, *--keep-port*, *--punycode*, and *--as-idn*.
 
-## parts
+## `parts`
 
 This key exists in every object, and contains an object with a key for each of
 the settable URL components. If a component is missing, it means it is not
 present in the URL. The parts are URL decoded unless *--urlencode* is used.
 
-## parts.scheme
+## `parts.scheme`
 The URL scheme.
 
-## parts.user
+## `parts.user`
 The username.
 
-## parts.password
+## `parts.password`
 The password.
 
-## parts.options
+## `parts.options`
 The options. Note that only a few URL schemes support the "options"
 component.
 
-## parts.host
+## `parts.host`
 The normalized hostname. It might be a UTF-8 name if an IDN name was used. It
 can also be a normalized IPv4 or IPv6 address. An IPv6 address always starts
 with a bracket (**[**) - and no other hostnames can contain such a symbol. If
 *--punycode* is used, the punycode version of the host is outputted instead; if
 *--as-idn* is used, a punycode hostname is converted to Unicode IDN.
 
-## parts.port
+## `parts.port`
 The provided port number as a string. If the port number was not provided in
 the URL, but the scheme is a known one, and *--default-port* is in use, the
 default port for that scheme is provided here.
 
-## parts.path
+## `parts.path`
 The path. Including the leading slash.
 
-## parts.query
+## `parts.query`
 The full query, excluding the question mark separator.
 
-## parts.fragment
+## `parts.fragment`
 The fragment, excluding the pound sign separator.
 
-## parts.zoneid
+## `parts.zoneid`
 The zone id, which can only be present in an IPv6 address. When this key is
 present, then **host** is an IPv6 numerical address.
 
-## params
+## `params`
 
 This key contains an array of query key/value objects. Each such pair is
 listed with `key` and `value` and their respective contents in the output.
@@ -912,11 +912,11 @@ trurl returns a non-zero exit code to indicate problems.
 
 ## 1
 
-A problem with --url-file
+A problem with `--url-file`
 
 ## 2
 
-A problem with --append
+A problem with `--append`
 
 ## 3
 
@@ -928,7 +928,7 @@ A command line option mistake or an illegal option combination.
 
 ## 5
 
-A problem with --set
+A problem with `--set`
 
 ## 6
 
@@ -940,23 +940,23 @@ Could not output a valid URL
 
 ## 8
 
-A problem with --qtrim
+A problem with `--qtrim`
 
 ## 9
 
-If --verify is set and the input URL cannot parse.
+If `--verify` is set and the input URL cannot parse.
 
 ## 10
 
-A problem with --get
+A problem with `--get`
 
 ## 11
 
-A problem with --iterate
+A problem with `--iterate`
 
 ## 12
 
-A problem with --replace or --replace-append
+A problem with `--replace` or `--replace-append`
 
 # WWW
 
