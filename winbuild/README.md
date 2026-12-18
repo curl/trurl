@@ -55,7 +55,8 @@ Note: If you are using the x64 Native Tools Command Prompt you can also run the 
 ## Output directories
 
 The output files will be placed in: `winbuild\bin\<Platform>\<Configuration>\`
-PDB files will be generated in the same directory as the executable for Debug builds, but they will not be generated for release builds.
+`PDB` files will be generated in the same directory as the executable for
+Debug builds, but they will not be generated for release builds.
 
 Intermediate files will be placed in: `winbuild\obj\<Platform>\<Configuration>\`
 These include build logs and obj files.
