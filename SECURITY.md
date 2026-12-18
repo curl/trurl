@@ -7,6 +7,7 @@ SPDX-License-Identifier: curl
 ## Reporting a Vulnerability
 
 If you have found or just suspect a security problem somewhere in trurl,
-report it via <https://github.com/curl/trurl/security>.
+report it on [GitHub](https://github.com/curl/trurl/security).
 
-We treat security issues with confidentiality until controlled and disclosed responsibly.
+We treat security issues with confidentiality until controlled and disclosed
+responsibly.
