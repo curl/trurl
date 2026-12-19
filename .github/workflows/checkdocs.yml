@@ -52,7 +52,7 @@ jobs:
 
       - name: 'install prereqs'
         timeout-minutes: 2
-        uses: ./.github/actions/pkg-install
+        uses: $/.github/actions/pkg-install
         with:
           apt: aspell aspell-en
           pip: -r .github/scripts/requirements.txt
