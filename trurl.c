@@ -1537,7 +1537,7 @@ static struct string *memdupdec(char *source, size_t len, bool json)
     int plen;
     right = strurldecode(sep + 1, (int)(len - (sep - source) - 1), &right_len);
 
-    /* convert null bytes to periods */
+    /* convert NUL bytes to periods */
     for(plen = right_len, p = right; plen; plen--, p++) {
       if(!*p && !json) {
         *p = REPLACE_NULL_BYTE;
