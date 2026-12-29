@@ -160,12 +160,48 @@ static const struct var variables[] = {
 #define ERROR_ITER   11 /* bad --iterate syntax */
 #define ERROR_REPL   12 /* a --replace problem */
 
+/* Use local implementation with <VS2015 */
+#if defined(_MSC_VER) && _MSC_VER < 1900
+/* snprintf is not in pre-VS2015 CRTs and _snprintf dangerously incompatible.
+   Replicate standard snprintf using _vsnprintf_s and _vscprintf. */
+#if _MSC_VER < 1800  /* for VS2010, VS2012 */
+#define va_copy(dest, src) ((dest) = (src))
+#endif
+static int trurl_vsnprintf(char *buf, size_t buf_len, const char *fmt,
+                           va_list args)
+{
+  if(buf && buf_len) {
+    int ret;
+    va_list args_dupe;
+    va_copy(args_dupe, args);
+    ret = _vsnprintf_s(buf, buf_len, _TRUNCATE, fmt, args_dupe);
+    va_end(args_dupe);
+    if(ret >= 0)
+      return ret;
+  }
+  return _vscprintf(fmt, args);
+}
+
+static int trurl_snprintf(char *buf, size_t buf_len, const char *fmt, ...)
+{
+  int ret;
+  va_list args;
+  va_start(args, fmt);
+  ret = trurl_vsnprintf(buf, buf_len, fmt, args);
+  va_end(args);
+  return ret;
+}
+#else
+#define trurl_vsnprintf  vsnprintf
+#define trurl_snprintf   snprintf
+#endif
+
 #ifndef SUPPORTS_URL_STRERROR
 /* provide a fake local mockup */
 static char *curl_url_strerror(CURLUcode error)
 {
   static char buffer[128];
-  curl_msnprintf(buffer, sizeof(buffer), "URL error %u", (int)error);
+  trurl_snprintf(buffer, sizeof(buffer), "URL error %u", (int)error);
   return buffer;
 }
 #endif
@@ -1872,7 +1908,7 @@ static void singleurl(struct option *o,
       char iterbuf[1024];
       const char *sep = strchr(word, ' ');
       size_t wlen = sep ? (size_t)(sep - word) : strlen(word);
-      (void)curl_msnprintf(iterbuf, sizeof(iterbuf), "%.*s%.*s",
+      (void)trurl_snprintf(iterbuf, sizeof(iterbuf), "%.*s%.*s",
                            (int)prefixlen, iter->data, (int)wlen, word);
       word = sep ? sep + 1 : NULL;
 
