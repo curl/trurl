@@ -1943,8 +1943,7 @@ static void singleurl(struct option *o,
 
     {
       /* extract the current path */
-      char *temp;
-      char *opath;
+      char *opath, *temp;
       char *cpath;
       bool path_is_modified = false;
       if(curl_url_get(uh, CURLUPART_PATH, &temp, 0))
