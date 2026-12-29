@@ -561,7 +561,7 @@ static char *encodeassign(const char *query)
     /* URL encode the left and the right side of the '=' separately */
     char *f1 = curl_easy_escape(NULL, query, (int)(p - query));
     char *f2 = curl_easy_escape(NULL, p + 1, 0);
-    urle = trurl_aprintf("%s=%s", f1, f2);
+    urle = trurl_aprintf("%s=%s", f1 ? f1 : "(null)", f2 ? f2 : "(null)");
     curl_free(f1);
     curl_free(f2);
   }
