@@ -567,7 +567,7 @@ static char *encodeassign(const char *query)
   }
   else {
     char *temp = curl_easy_escape(NULL, query, 0);
-    urle = strdup(temp);
+    urle = strdup(temp ? temp : "");
     curl_free(temp);
   }
   return urle;
