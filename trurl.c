@@ -1943,11 +1943,14 @@ static void singleurl(struct option *o,
 
     {
       /* extract the current path */
+      char *temp;
       char *opath;
       char *cpath;
       bool path_is_modified = false;
-      if(curl_url_get(uh, CURLUPART_PATH, &opath, 0))
+      if(curl_url_get(uh, CURLUPART_PATH, &temp, 0))
         errorf(o, ERROR_MEM, "out of memory");
+      opath = strdup(temp);
+      curl_free(temp);
 
       /* append path segments */
       for(p = o->append_path; p; p = p->next) {
