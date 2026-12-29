@@ -218,7 +218,7 @@ static char *trurl_aprintf(const char *fmt, ...)
 static char *curl_url_strerror(CURLUcode error)
 {
   static char buffer[128];
-  trurl_snprintf(buffer, sizeof(buffer), "URL error %u", (int)error);
+  trurl_snprintf(buffer, sizeof(buffer), "URL error %d", (int)error);
   return buffer;
 }
 #endif
