@@ -1948,7 +1948,7 @@ static void singleurl(struct option *o,
       bool path_is_modified = false;
       if(curl_url_get(uh, CURLUPART_PATH, &temp, 0))
         errorf(o, ERROR_MEM, "out of memory");
-      opath = strdup(temp);
+      opath = xstrdup(o, temp);
       curl_free(temp);
 
       /* append path segments */
