@@ -565,8 +565,11 @@ static char *encodeassign(const char *query)
     curl_free(f1);
     curl_free(f2);
   }
-  else
-    urle = curl_easy_escape(NULL, query, 0);
+  else {
+    char *temp = curl_easy_escape(NULL, query, 0);
+    urle = strdup(temp);
+    curl_free(temp);
+  }
   return urle;
 }
 
@@ -577,7 +580,7 @@ static void queryadd(struct option *o, const char *query)
     struct curl_slist *n = curl_slist_append(o->append_query, urle);
     if(n)
       o->append_query = n;
-    curl_free(urle);
+    free(urle);
   }
 }
 
@@ -629,9 +632,9 @@ static void replaceadd(struct option *o,
         struct curl_slist *n = curl_slist_append(o->replace_list, entry);
         if(n)
           o->replace_list = n;
-        curl_free(entry);
+        free(entry);
       }
-      curl_free(urle);
+      free(urle);
     }
   }
   else
@@ -1452,7 +1455,6 @@ static struct string *memdupzero(char *source, size_t len, bool *modified)
       int rlen;
       int leftside;
       int rightside;
-      char *temp;
 
       /* decode both sides */
       leftside = (int)(sep - source);
@@ -1492,12 +1494,7 @@ static struct string *memdupzero(char *source, size_t len, bool *modified)
           goto error;
       }
 
-      temp = trurl_aprintf("%s=%s", el ? el : "", er ? er : "");
-      if(!temp)
-        goto error;
-      /* pointers from trurl_aprintf() must be curl_free()d so make a copy */
-      encode = strdup(temp);
-      curl_free(temp);
+      encode = trurl_aprintf("%s=%s", el ? el : "", er ? er : "");
       if(!encode)
         goto error;
     }
@@ -1648,14 +1645,14 @@ static void qpair2query(CURLU *uh, struct option *o)
     nq = trurl_aprintf("%s%s%s", nq ? nq : "",
                        (nq && *nq && qpairs[i].len) ? o->qsep : "",
                        qpairs[i].len ? qpairs[i].str : "");
-    curl_free(oldnq);
+    free(oldnq);
   }
   if(nq) {
     CURLUcode rc = curl_url_set(uh, CURLUPART_QUERY, nq, 0);
     if(rc)
       trurl_warnf(o, "internal problem: failed to store updated query in URL");
   }
-  curl_free(nq);
+  free(nq);
 }
 
 /* sort case insensitively */
@@ -1806,7 +1803,7 @@ static char *canonical_path(const char *path)
       /* no part, no slash */
       break;
     }
-    curl_free(dupe);
+    free(dupe);
     if(!ndupe)
       return NULL;
 
@@ -1965,7 +1962,7 @@ static void singleurl(struct option *o,
         /* append the new segment */
         npath = trurl_aprintf("%s%s%s", opath,
                               opath[olen - 1] == '/' ? "" : "/", apath);
-        curl_free(opath);
+        free(opath);
         opath = npath;
         path_is_modified = true;
       }
@@ -1976,17 +1973,17 @@ static void singleurl(struct option *o,
       if(strcmp(cpath, opath)) {
         /* updated */
         path_is_modified = true;
-        curl_free(opath);
+        free(opath);
         opath = cpath;
       }
       else
-        curl_free(cpath);
+        free(cpath);
       if(path_is_modified) {
         /* set the new path */
         if(curl_url_set(uh, CURLUPART_PATH, opath, 0))
           errorf(o, ERROR_MEM, "out of memory");
       }
-      curl_free(opath);
+      free(opath);
 
       normalize_part(o, uh, CURLUPART_FRAGMENT);
       normalize_part(o, uh, CURLUPART_USER);
