@@ -196,6 +196,23 @@ static int trurl_snprintf(char *buf, size_t buf_len, const char *fmt, ...)
 #define trurl_snprintf   snprintf
 #endif
 
+static char *trurl_aprintf(const char *fmt, ...)
+{
+  char *ret;
+  int len;
+  va_list args;
+  va_list args_dupe;
+  va_start(args, fmt);
+  va_copy(args_dupe, args);
+  len = trurl_vsnprintf(NULL, 0, fmt, args_dupe);
+  va_end(args_dupe);
+  ret = malloc(len + 1);
+  if(ret)
+    trurl_vsnprintf(ret, len + 1, fmt, args);
+  va_end(args);
+  return ret;
+}
+
 #ifndef SUPPORTS_URL_STRERROR
 /* provide a fake local mockup */
 static char *curl_url_strerror(CURLUcode error)
@@ -544,7 +561,7 @@ static char *encodeassign(const char *query)
     /* URL encode the left and the right side of the '=' separately */
     char *f1 = curl_easy_escape(NULL, query, (int)(p - query));
     char *f2 = curl_easy_escape(NULL, p + 1, 0);
-    urle = curl_maprintf("%s=%s", f1, f2);
+    urle = trurl_aprintf("%s=%s", f1, f2);
     curl_free(f1);
     curl_free(f2);
   }
@@ -607,7 +624,7 @@ static void replaceadd(struct option *o,
   if(replace_list) {
     char *urle = encodeassign(replace_list);
     if(urle) {
-      char *entry = curl_maprintf("%c%s", append ? 'A' : 'R', urle);
+      char *entry = trurl_aprintf("%c%s", append ? 'A' : 'R', urle);
       if(entry) {
         struct curl_slist *n = curl_slist_append(o->replace_list, entry);
         if(n)
@@ -1475,10 +1492,10 @@ static struct string *memdupzero(char *source, size_t len, bool *modified)
           goto error;
       }
 
-      temp = curl_maprintf("%s=%s", el ? el : "", er ? er : "");
+      temp = trurl_aprintf("%s=%s", el ? el : "", er ? er : "");
       if(!temp)
         goto error;
-      /* pointers from curl_maprintf() must be curl_free()d so make a copy */
+      /* pointers from trurl_aprintf() must be curl_free()d so make a copy */
       encode = strdup(temp);
       curl_free(temp);
       if(!encode)
@@ -1628,7 +1645,7 @@ static void qpair2query(CURLU *uh, struct option *o)
   char *nq = NULL;
   for(i = 0; i < nqpairs; i++) {
     char *oldnq = nq;
-    nq = curl_maprintf("%s%s%s", nq ? nq : "",
+    nq = trurl_aprintf("%s%s%s", nq ? nq : "",
                        (nq && *nq && qpairs[i].len) ? o->qsep : "",
                        qpairs[i].len ? qpairs[i].str : "");
     curl_free(oldnq);
@@ -1778,12 +1795,12 @@ static char *canonical_path(const char *path)
       if(!npath)
         return NULL;
 
-      ndupe = curl_maprintf("%s%s%s", dupe ? dupe : "", npath, sl ? "/" : "");
+      ndupe = trurl_aprintf("%s%s%s", dupe ? dupe : "", npath, sl ? "/" : "");
       curl_free(npath);
     }
     else if(sl) {
       /* zero length part but a slash */
-      ndupe = curl_maprintf("%s/", dupe ? dupe : "");
+      ndupe = trurl_aprintf("%s/", dupe ? dupe : "");
     }
     else {
       /* no part, no slash */
@@ -1946,7 +1963,7 @@ static void singleurl(struct option *o,
         olen = strlen(opath);
 
         /* append the new segment */
-        npath = curl_maprintf("%s%s%s", opath,
+        npath = trurl_aprintf("%s%s%s", opath,
                               opath[olen - 1] == '/' ? "" : "/", apath);
         curl_free(opath);
         opath = npath;
